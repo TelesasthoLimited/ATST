@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="csrf-token" content="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+    <title>At-Taqwa School and Tahfeez (ATST) | </title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="csrf-token" content="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/theme2/libs/assets/animate.css/animate.css" type="text/css" />
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/theme2/libs/assets/font-awesome/css/font-awesome.min.css" type="text/css" />
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/theme2/libs/assets/simple-line-icons/css/simple-line-icons.css" type="text/css" />
+    <link href="https://at-taqwa.school/public//plugins/fontawesome5pro/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/theme2/libs/jquery/bootstrap/dist/css/bootstrap.css" type="text/css" />
+
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/theme2/css/font.css" type="text/css" />
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/css/fileinput.css" type="text/css" />
+
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/theme2/css/app.css" type="text/css" />
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/theme2/css/snackbar.css" type="text/css" />
+
+    <link rel="stylesheet" href="https://at-taqwa.school/public//plugins/toastr/toastr.css" type="text/css" />
+    <link rel="stylesheet" href="https://at-taqwa.school/public//plugins/select2/bootstrap-select.min.css" type="text/css" />
+    <script src="https://at-taqwa.school/public//backEnd/theme2/libs/jquery/jquery/dist/jquery.js"></script>
+
+    <link rel="stylesheet" href="https://at-taqwa.school/public//plugins/timepicker/bootstrap-timepicker.min.css" type="text/css" />
+
+    <link rel="stylesheet" href="https://at-taqwa.school/public//plugins/snackbar/snackbar.css" type="text/css" />
+
+</head>
+<body >
+<div id="snackbar"></div>
+<div class="app app-header-fixed ">
+
+
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu">
+    <!-- navbar header -->
+    <div class="navbar-header bg-dark">
+        <button class="pull-right visible-xs dk" ui-toggle-class="show" target=".navbar-collapse">
+            <i class="glyphicon glyphicon-cog"></i>
+        </button>
+        <button class="pull-right visible-xs" ui-toggle-class="off-screen" target=".app-aside" ui-scroll="app">
+            <i class="glyphicon glyphicon-align-justify"></i>
+        </button>
+        <!-- brand -->
+        <a href="#/" class="navbar-brand text-lt">
+            <img src="https://at-taqwa.school/public//images/logo.png" alt="." class="hideX">
+            
+        </a>
+        <!-- / brand -->
+    </div>
+    <!-- / navbar header -->
+
+    <!-- navbar collapse -->
+    <div class="collapse pos-rlt navbar-collapse box-shadow bg-white-only">
+        <!-- buttons -->
+        <div class="nav navbar-nav hidden-xs">
+            <a href="#" class="btn no-shadow navbar-btn" ui-toggle-class="app-aside-folded" target=".app">
+                <i class="fa fa-dedent fa-fw text"></i>
+                <i class="fa fa-indent fa-fw text-active"></i>
+            </a>
+            <a href="#" class="btn no-shadow navbar-btn" ui-toggle-class="show" target="#aside-user">
+                <i class="icon-user fa-fw"></i>
+            </a>
+        </div>
+        <!-- / buttons -->
+
+
+
+        <!-- nabar right -->
+        <ul class="nav navbar-nav navbar-right">
+
+            <li class="dropdown">
+                <a href="#" data-toggle="dropdown" class="dropdown-toggle clear" data-toggle="dropdown">
+              <span class="thumb-sm avatar pull-right m-t-n-sm m-b-n-sm m-l-sm">
+
+                                         <img src="https://at-taqwa.school/public//images/Staff/WhatsApp%20Image%202025-10-23%20at%2010.07.30_14acdfec.jpg" alt="...">
+                                  <i class="on md b-white bottom"></i>
+              </span>
+                    <span class="hidden-sm hidden-md">Riad</span> <b class="caret"></b>
+                </a>
+                <!-- dropdown -->
+                <ul class="dropdown-menu animated fadeInRight w">
+
+                    <li>
+                        <a href="https://at-taqwa.school/profile" >
+                            Profile
+                        </a>
+                    </li>
+
+                    <li class="divider"></li>
+
+                    <li>    <a class="dropdown-item" href="https://at-taqwa.school/logout"
+                               onclick="event.preventDefault();document.getElementById('logout-form').submit();"> Logout
+                        </a>
+                        <form id="logout-form" action="https://at-taqwa.school/logout" method="POST" style="display: none;">
+                            <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">                        </form>
+
+                    </li>
+                </ul>
+                <!-- / dropdown -->
+            </li>
+        </ul>
+        <!-- / navbar right -->
+    </div>
+    <!-- / navbar collapse -->
+</header>
+
+
+
+<script type="text/javascript">
+    $(document).ready(function() {
+
+        $("#updbalance").click(function(){
+
+            var url = 'https://at-taqwa.school/mybalance' ;
+
+            $('#topBalance').html('<i class="fa fa-spinner fa-spin"></i>Loadding..');
+            $('#myBalance').load(url);
+        })
+    });
+
+</script>    <!-- / header -->
+
+
+    <!-- aside -->
+    <script>
+    $(function() {
+        function filterMenu(term) {
+            var filter, input = term.toUpperCase();
+            $(".nav a").each(function(i, el) {
+                filter = $(el).text().toUpperCase();
+
+                if (filter.indexOf(input) < 0   ) {
+
+                    $(el).parent().hide();
+
+                }else $(el).parent().closest('.dk').parent().find('.auto').parent().show()
+
+            });
+
+        }
+
+        $("#txt_search").keyup(function(event) {
+            // Show all Items
+            console.log('.................................')
+            $(".nav li").show();
+            // If Empty, do nothing
+            if ($(this).val() !== "") {
+                // Filter out items that do not match
+                filterMenu($(this).val().toUpperCase());
+            }
+        });
+    });
+
+</script>
+
+<aside id="aside" class="app-aside hidden-xs bg-dark">
+    <div class="aside-wrap">
+        <div class="navi-wrap">
+            <!-- nav -->
+            <nav ui-nav class="navi clearfix">
+                <ul class="nav">
+                  
+                    <li class="hidden-folded padder m-t m-b-sm text-muted text-xs">
+                        <div class="input-group">
+                            <input type="text"   id="txt_search" class="form-control input-sm bg-black  no-border rounded padder" placeholder="Search menu...">
+                            <span class="input-group-btn">
+                <button type="submit" class="btn btn-sm bg-black rounded"><i class="fa fa-search"></i></button>
+              </span>
+                        </div>
+
+                    </li>
+
+                   
+
+                    <li class="line dk"></li>
+
+                    
+                    
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/home"><span>
+                 <i class="glyphicon glyphicon-stats"></i> Dashboard</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/gallery"><span>
+                 <i class="fa fa-photo"></i> Gallery</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fa fa-files-o"></i>
+                                    <span>Report</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/report-bkash_payment"><span>
+                         <i class="fal fa-handshake"></i> bKash Pyment  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/report-tab_payment"><span>
+                         <i class="fab fa-cc-diners-club"></i> Tap Payment  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/student_pay_sheet"><span>
+                         <i class="far fa-hands-usd"></i> Student Pay Sheet  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/report/student-wise-report"><span>
+                         <i class="far fa-circle"></i> Student wise Report  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/subject-wise-pass-failed"><span>
+                         <i class="far fa-circle"></i> Subject wise Pass &amp; Fail  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/report/summary-list"><span>
+                         <i class="far fa-circle"></i> Summary List  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/report/subject-wise-summary-report"><span>
+                         <i class="far fa-circle"></i> Subject wise Summary  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fas fa-user-graduate"></i>
+                                    <span>Student</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/student_promotion"><span>
+                         <i class="fa fa-circle"></i> Student Promotion  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/student"><span>
+                         <i class="far fa-dot-circle"></i> Student Info  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/student_guardian_info"><span>
+                         <i class="far fa-house-leave"></i> Parents  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fa fa-circle"></i>
+                                    <span>Pages</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/page/create"><span>
+                         <i class="fa fa-circle-o"></i> Add new Pages  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/page"><span>
+                         <i class="fa fa-circle-o"></i> All Pages  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    <span>Exam</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/exam"><span>
+                         <i class="far fa-dot-circle"></i> Exam Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/exam_schedule"><span>
+                         <i class="far fa-dot-circle"></i> Exam schedule  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/grade"><span>
+                         <i class="far fa-circle"></i> Grade  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/exam_result"><span>
+                         <i class="far fa-dot-circle"></i> Exam Result  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/exam_admit_card"><span>
+                         <i class="fas fa-id-card-alt"></i> Admit Card  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/tabulation-sheet"><span>
+                         <i class="far fa-poll-people"></i> Tabulation Sheet  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/aggregated_setup"><span>
+                         <i class="far fa-dot-circle"></i> Aggregated setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/seat-plan"><span>
+                         <i class="far fa-boxes-alt"></i> Seat Plan  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/final_result"><span>
+                         <i class="fal fa-compress-arrows-alt"></i> Final Result  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fal fa-users-cog"></i>
+                                    <span>Admission Management</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/admission_application"><span>
+                         <i class="fal fa-backpack"></i> Admit Student  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/admission_session"><span>
+                         <i class="fal fa-school"></i> Admission Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/exam_center"><span>
+                         <i class="fal fa-code-branch"></i> Exam center  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/admission_seat_plan"><span>
+                         <i class="fal fa-users-class"></i> Seat Plan  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/career"><span>
+                 <i class="far fa-handshake"></i> Career</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/employee"><span>
+                 <i class="far fa-circle"></i> Staff/Employee</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="far fa-books"></i>
+                                    <span>Library Management</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/lib_book"><span>
+                         <i class="fa fa-circle-o"></i> Book List  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/lib_books_log"><span>
+                         <i class="fa fa-circle-o"></i> Book Requests  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    <span>HR</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/hr_leave"><span>
+                         <i class="fal fa-sign-out"></i> Leave  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/leave_session"><span>
+                         <i class="fal fa-sign-out"></i> Leave Session Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/LeaveReport"><span>
+                         <i class="far fa-dot-circle"></i> Leave Report  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/hr_payable_component"><span>
+                         <i class="fas fa-sliders-h"></i> Payable Component  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/hr_grade"><span>
+                         <i class="fad fa-layer-group"></i> HR Grade  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/hr_staff_payable_config"><span>
+                         <i class="fas fa-tasks"></i> Staff payment Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/hr_payment"><span>
+                         <i class="far fa-handshake"></i> Staff payment  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/staff_point"><span>
+                 <i class="fab fa-first-order-alt"></i> Staff point</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li class=active >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fas fa-calculator-alt"></i>
+                                    <span>Accounting</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/invoice"><span>
+                         <i class="fas fa-receipt"></i> Student Payments  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/discount_setup"><span>
+                         <i class="fa fa-sun-o"></i> Student Discount  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/expanse"><span>
+                         <i class="fal fa-sign-out-alt"></i> Expence  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/sys_cats/expanse"><span>
+                         <i class="far fa-circle"></i> Expense Category  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/student_fine"><span>
+                         <i class="fas fa-hand-holding-usd"></i> Student Fine  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/sys_cats/income"><span>
+                         <i class="far fa-circle"></i> Income Category  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/sys_pmethod"><span>
+                         <i class="far fa-circle"></i> Payment Method  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/sms_panel"><span>
+                 <i class="fas fa-sms"></i> SMS Panel</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="#"><span>
+                 <i class="far fa-book"></i> Course Setup</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fa fa-circle"></i>
+                                    <span>Class Test</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/class_exam"><span>
+                         <i class="far fa-circle"></i> Class Test Schedule  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/class_test_schedule"><span>
+                         <i class="far fa-dot-circle"></i> Class Test Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/class_exam_mark"><span>
+                         <i class="far fa-circle"></i> Class Test Result  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/ct_merit_list"><span>
+                         <i class="fas fa-sort-numeric-up"></i> CT Merit list  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/learning_management"><span>
+                 <i class="fab fa-accusoft"></i> Learning Management</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/notice"><span>
+                 <i class="far fa-dot-circle"></i> Event and Notice</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fa fa-circle-o"></i>
+                                    <span>Attendance</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/staff_attendance"><span>
+                         <i class="fal fa-compress"></i> Staff Attendance  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/stu_attendance"><span>
+                         <i class="fad fa-clipboard-user"></i> Student Attendance  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="far fa-warehouse-alt"></i>
+                                    <span>Inventory</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/consumable"><span>
+                         <i class="fas fa-warehouse"></i> Consumables In  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/consumables_requisition_report"><span>
+                         <i class="far fa-dot-circle"></i> Consumables Requisition Report  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/consumable_product"><span>
+                         <i class="fab fa-affiliatetheme"></i> Consumables Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/consumable_requisition"><span>
+                         <i class="far fa-dot-circle"></i> Consumables Requisition  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/consumable_out"><span>
+                         <i class="fas fa-minus-circle"></i> Consumables Out  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/purchase_requisition"><span>
+                         <i class="fa fa-circle"></i> Purchase requisition  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/consumables_report"><span>
+                         <i class="fal fa-album-collection"></i> Consumables Report  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/academic_calendar"><span>
+                 <i class="fa fa-calendar"></i> Academic Calendar</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fas fa-university"></i>
+                                    <span>Curriculum Settings</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/academic_classes"><span>
+                         <i class="fal fa-users-class"></i> Class  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/section"><span>
+                         <i class="fad fa-window-frame-open"></i> Section  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/subject"><span>
+                         <i class="fas fa-book-open"></i> Subject  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/academic_syllabus"><span>
+                         <i class="far fa-th-list"></i> Academic Syllabus  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/shift"><span>
+                         <i class="fa fa-circle-o"></i> Shift  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/optional_subject"><span>
+                         <i class="fas fa-users"></i> Optional Subject Group  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/invoice_item"><span>
+                         <i class="far fa-circle"></i> Student Fee Item  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/academic_session"><span>
+                         <i class="far fa-circle"></i> Academic Session  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/invoice_fee_setup"><span>
+                         <i class="far fa-circle"></i> Student Fee Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/prospectus"><span>
+                         <i class="fas fa-book-reader"></i> Prospectus  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="glyphicon glyphicon-cog"></i>
+                                    <span>Settings</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/setting"><span>
+                         <i class="glyphicon glyphicon-cog"></i> General  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/menu"><span>
+                         <i class="glyphicon glyphicon-th-list"></i> Menu Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/role"><span>
+                         <i class="glyphicon glyphicon-education"></i> User Type  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/permission"><span>
+                         <i class="fa fa-bullseye"></i> All Permissions  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/user"><span>
+                         <i class="fa fa-user"></i> User  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/staff_point_type"><span>
+                         <i class="fab fa-typo3"></i> Staff point type  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/gallery_category"><span>
+                         <i class="far fa-images"></i> Gallery Category  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                </ul>
+            </nav>
+
+
+
+            <!-- / aside footer -->
+        </div>
+    </div>
+</aside>
+
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+
+            
+    <div class="wrapper-md">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-md-8">
+                        <p class="m-n font-thin h3">Payment/invoice</p>
+                    </div>
+                    <div class="col-md-4 text-right">
+                        <a href="https://at-taqwa.school/sendInvoiceSMS" class="btn btn-info btn-sm" title="Add New invoice">
+                            <i class="fa fa-sms" aria-hidden="true"></i> Send Invoice SMS
+                        </a>
+                        <a href="https://at-taqwa.school/invoice/create" class="btn btn-success btn-sm" title="Add New invoice">
+                            <i class="fa fa-plus" aria-hidden="true"></i> Add a New
+                        </a>
+                        
+                    </div>
+                </div>
+            </div>
+            <script language="javascript">
+                $(document).ready(function() {
+                    $('#class_id').on('change', function (event) {
+                        event.stopImmediatePropagation();
+                        var sections =$( "#class_id option:selected" ).data('sections');
+                        selectoptions = '<option value="">--Select One --</option>';
+                        $.each(sections, function(key, val){
+                            if( '' == val.name) selectOpt = 'selected'; else selectOpt = '';
+                            selectoptions += '<option value="'+val.name+'"   '+selectOpt+'  >'+  val.name +'</option>';
+                        })
+
+                        $('#section').html(selectoptions)
+
+                    });
+
+
+
+                    
+                                    });
+            </script>
+            <div class="panel-body">
+                <div class="card">
+                    <div class="card-body">
+
+                        <form method="GET" action="https://at-taqwa.school/invoice" accept-charset="UTF-8"
+                              class="form-inline my-2 my-lg-0 float-right" role="search">
+
+
+                            <div class="form-group  ">
+                                <label for="session_id"
+                                       class="control-label">Session</label><br>
+                                <select name="session_id" id="session_id" class="form-control"
+                                        required>
+                                    <option value="">Select</option>
+                                                                            <option value="2020-2021"
+                                                
+                                        >2020-2021</option>
+                                                                            <option value="2021-2022"
+                                                
+                                        >2021-2022</option>
+                                                                            <option value="2023"
+                                                
+                                        >2023</option>
+                                                                            <option value="25"
+                                                
+                                        >2025</option>
+                                                                            <option value="2026"
+                                                
+                                        >2025-2026</option>
+                                                                    </select>
+                                
+                            </div>
+
+
+                            <div class="form-group  ">
+                                <label for="class_id" class="control-label">Class</label><br>
+                                <select name="class_id" id="class_id" class="form-control"
+                                        required="required">
+                                    <option value="">Select</option>
+                                                                            <option value="1" data-sections="[{&quot;id&quot;:1,&quot;name&quot;:&quot;A&quot;,&quot;class_id&quot;:1,&quot;created_at&quot;:null,&quot;updated_at&quot;:null},{&quot;id&quot;:2,&quot;name&quot;:&quot;B&quot;,&quot;class_id&quot;:1,&quot;created_at&quot;:null,&quot;updated_at&quot;:null},{&quot;id&quot;:4,&quot;name&quot;:&quot;C&quot;,&quot;class_id&quot;:1,&quot;created_at&quot;:null,&quot;updated_at&quot;:null},{&quot;id&quot;:28,&quot;name&quot;:&quot;D&quot;,&quot;class_id&quot;:1,&quot;created_at&quot;:&quot;2022-02-01 08:31:53&quot;,&quot;updated_at&quot;:&quot;2022-02-01 08:31:53&quot;},{&quot;id&quot;:30,&quot;name&quot;:&quot;E&quot;,&quot;class_id&quot;:1,&quot;created_at&quot;:&quot;2022-02-05 06:18:47&quot;,&quot;updated_at&quot;:&quot;2022-02-05 06:18:47&quot;},{&quot;id&quot;:46,&quot;name&quot;:&quot;AB&quot;,&quot;class_id&quot;:1,&quot;created_at&quot;:&quot;2025-07-21 11:34:40&quot;,&quot;updated_at&quot;:&quot;2025-07-21 11:34:40&quot;},{&quot;id&quot;:47,&quot;name&quot;:&quot;FG&quot;,&quot;class_id&quot;:1,&quot;created_at&quot;:&quot;2025-08-01 09:46:36&quot;,&quot;updated_at&quot;:&quot;2025-08-01 09:46:36&quot;}]"
+                                                >Class One</option>
+                                                                            <option value="2" data-sections="[{&quot;id&quot;:3,&quot;name&quot;:&quot;A&quot;,&quot;class_id&quot;:2,&quot;created_at&quot;:null,&quot;updated_at&quot;:null},{&quot;id&quot;:5,&quot;name&quot;:&quot;B&quot;,&quot;class_id&quot;:2,&quot;created_at&quot;:null,&quot;updated_at&quot;:null},{&quot;id&quot;:13,&quot;name&quot;:&quot;C&quot;,&quot;class_id&quot;:2,&quot;created_at&quot;:&quot;2021-12-30 05:33:16&quot;,&quot;updated_at&quot;:&quot;2021-12-30 05:33:16&quot;},{&quot;id&quot;:14,&quot;name&quot;:&quot;D&quot;,&quot;class_id&quot;:2,&quot;created_at&quot;:&quot;2022-01-13 07:12:03&quot;,&quot;updated_at&quot;:&quot;2022-01-13 07:12:03&quot;},{&quot;id&quot;:15,&quot;name&quot;:&quot;E&quot;,&quot;class_id&quot;:2,&quot;created_at&quot;:&quot;2022-01-13 07:12:10&quot;,&quot;updated_at&quot;:&quot;2022-01-13 07:12:10&quot;},{&quot;id&quot;:36,&quot;name&quot;:&quot;test&quot;,&quot;class_id&quot;:2,&quot;created_at&quot;:&quot;2022-08-14 02:14:09&quot;,&quot;updated_at&quot;:&quot;2022-08-14 02:14:09&quot;}]"
+                                                >Class Two</option>
+                                                                            <option value="3" data-sections="[{&quot;id&quot;:6,&quot;name&quot;:&quot;A&quot;,&quot;class_id&quot;:3,&quot;created_at&quot;:null,&quot;updated_at&quot;:null},{&quot;id&quot;:7,&quot;name&quot;:&quot;B&quot;,&quot;class_id&quot;:3,&quot;created_at&quot;:null,&quot;updated_at&quot;:null},{&quot;id&quot;:10,&quot;name&quot;:&quot;C&quot;,&quot;class_id&quot;:3,&quot;created_at&quot;:&quot;2021-12-30 05:27:54&quot;,&quot;updated_at&quot;:&quot;2021-12-30 05:27:54&quot;},{&quot;id&quot;:31,&quot;name&quot;:&quot;D&quot;,&quot;class_id&quot;:3,&quot;created_at&quot;:&quot;2022-02-06 11:39:24&quot;,&quot;updated_at&quot;:&quot;2022-02-06 11:39:24&quot;},{&quot;id&quot;:38,&quot;name&quot;:&quot;E&quot;,&quot;class_id&quot;:3,&quot;created_at&quot;:&quot;2022-12-26 06:38:47&quot;,&quot;updated_at&quot;:&quot;2022-12-26 06:38:47&quot;}]"
+                                                >Class Three</option>
+                                                                            <option value="4" data-sections="[{&quot;id&quot;:8,&quot;name&quot;:&quot;A&quot;,&quot;class_id&quot;:4,&quot;created_at&quot;:null,&quot;updated_at&quot;:null},{&quot;id&quot;:9,&quot;name&quot;:&quot;B&quot;,&quot;class_id&quot;:4,&quot;created_at&quot;:null,&quot;updated_at&quot;:null},{&quot;id&quot;:29,&quot;name&quot;:&quot;C&quot;,&quot;class_id&quot;:4,&quot;created_at&quot;:&quot;2022-02-02 07:11:46&quot;,&quot;updated_at&quot;:&quot;2022-02-02 07:11:46&quot;},{&quot;id&quot;:32,&quot;name&quot;:&quot;D&quot;,&quot;class_id&quot;:4,&quot;created_at&quot;:&quot;2022-02-06 11:39:46&quot;,&quot;updated_at&quot;:&quot;2022-02-06 11:39:46&quot;},{&quot;id&quot;:45,&quot;name&quot;:&quot;E&quot;,&quot;class_id&quot;:4,&quot;created_at&quot;:&quot;2023-01-24 01:32:22&quot;,&quot;updated_at&quot;:&quot;2023-01-24 01:32:22&quot;}]"
+                                                >Class Four</option>
+                                                                            <option value="5" data-sections="[{&quot;id&quot;:11,&quot;name&quot;:&quot;A&quot;,&quot;class_id&quot;:5,&quot;created_at&quot;:&quot;2021-12-30 05:29:21&quot;,&quot;updated_at&quot;:&quot;2021-12-30 05:29:21&quot;},{&quot;id&quot;:12,&quot;name&quot;:&quot;B&quot;,&quot;class_id&quot;:5,&quot;created_at&quot;:&quot;2021-12-30 05:29:48&quot;,&quot;updated_at&quot;:&quot;2021-12-30 05:29:48&quot;},{&quot;id&quot;:34,&quot;name&quot;:&quot;C&quot;,&quot;class_id&quot;:5,&quot;created_at&quot;:&quot;2022-02-06 11:40:08&quot;,&quot;updated_at&quot;:&quot;2022-02-06 11:40:08&quot;},{&quot;id&quot;:35,&quot;name&quot;:&quot;D&quot;,&quot;class_id&quot;:5,&quot;created_at&quot;:&quot;2022-02-06 11:40:13&quot;,&quot;updated_at&quot;:&quot;2022-02-06 11:40:13&quot;}]"
+                                                >Class Five</option>
+                                                                            <option value="6" data-sections="[{&quot;id&quot;:16,&quot;name&quot;:&quot;A&quot;,&quot;class_id&quot;:6,&quot;created_at&quot;:&quot;2022-01-21 11:57:54&quot;,&quot;updated_at&quot;:&quot;2022-01-21 11:57:54&quot;},{&quot;id&quot;:17,&quot;name&quot;:&quot;B&quot;,&quot;class_id&quot;:6,&quot;created_at&quot;:&quot;2022-01-21 11:58:03&quot;,&quot;updated_at&quot;:&quot;2022-01-21 11:58:03&quot;},{&quot;id&quot;:18,&quot;name&quot;:&quot;C&quot;,&quot;class_id&quot;:6,&quot;created_at&quot;:&quot;2022-01-22 06:34:51&quot;,&quot;updated_at&quot;:&quot;2022-01-22 06:34:51&quot;},{&quot;id&quot;:39,&quot;name&quot;:&quot;D&quot;,&quot;class_id&quot;:6,&quot;created_at&quot;:&quot;2022-12-27 03:15:31&quot;,&quot;updated_at&quot;:&quot;2022-12-27 03:15:31&quot;}]"
+                                                >Class Six</option>
+                                                                            <option value="7" data-sections="[{&quot;id&quot;:19,&quot;name&quot;:&quot;A&quot;,&quot;class_id&quot;:7,&quot;created_at&quot;:&quot;2022-01-22 06:43:30&quot;,&quot;updated_at&quot;:&quot;2022-01-22 06:43:30&quot;},{&quot;id&quot;:20,&quot;name&quot;:&quot;B&quot;,&quot;class_id&quot;:7,&quot;created_at&quot;:&quot;2022-01-22 06:43:38&quot;,&quot;updated_at&quot;:&quot;2022-01-22 06:43:38&quot;},{&quot;id&quot;:37,&quot;name&quot;:&quot;C&quot;,&quot;class_id&quot;:7,&quot;created_at&quot;:&quot;2022-09-10 05:40:05&quot;,&quot;updated_at&quot;:&quot;2022-09-10 05:40:05&quot;},{&quot;id&quot;:40,&quot;name&quot;:&quot;D&quot;,&quot;class_id&quot;:7,&quot;created_at&quot;:&quot;2022-12-31 08:55:17&quot;,&quot;updated_at&quot;:&quot;2022-12-31 08:55:17&quot;}]"
+                                                >Class Seven</option>
+                                                                            <option value="8" data-sections="[{&quot;id&quot;:22,&quot;name&quot;:&quot;A&quot;,&quot;class_id&quot;:8,&quot;created_at&quot;:&quot;2022-01-22 06:44:13&quot;,&quot;updated_at&quot;:&quot;2022-01-22 06:44:13&quot;},{&quot;id&quot;:23,&quot;name&quot;:&quot;B&quot;,&quot;class_id&quot;:8,&quot;created_at&quot;:&quot;2022-01-22 06:44:21&quot;,&quot;updated_at&quot;:&quot;2022-01-22 06:44:21&quot;},{&quot;id&quot;:24,&quot;name&quot;:&quot;C&quot;,&quot;class_id&quot;:8,&quot;created_at&quot;:&quot;2022-01-22 06:44:28&quot;,&quot;updated_at&quot;:&quot;2022-01-22 06:44:28&quot;},{&quot;id&quot;:41,&quot;name&quot;:&quot;D&quot;,&quot;class_id&quot;:8,&quot;created_at&quot;:&quot;2022-12-31 09:12:14&quot;,&quot;updated_at&quot;:&quot;2022-12-31 09:12:14&quot;}]"
+                                                >Class Eight</option>
+                                                                            <option value="9" data-sections="[{&quot;id&quot;:25,&quot;name&quot;:&quot;A&quot;,&quot;class_id&quot;:9,&quot;created_at&quot;:&quot;2022-01-22 06:44:51&quot;,&quot;updated_at&quot;:&quot;2022-01-22 06:44:51&quot;},{&quot;id&quot;:26,&quot;name&quot;:&quot;B&quot;,&quot;class_id&quot;:9,&quot;created_at&quot;:&quot;2022-01-22 06:44:59&quot;,&quot;updated_at&quot;:&quot;2022-01-22 06:44:59&quot;},{&quot;id&quot;:42,&quot;name&quot;:&quot;C&quot;,&quot;class_id&quot;:9,&quot;created_at&quot;:&quot;2023-01-04 03:12:13&quot;,&quot;updated_at&quot;:&quot;2023-01-04 03:12:13&quot;},{&quot;id&quot;:43,&quot;name&quot;:&quot;D&quot;,&quot;class_id&quot;:9,&quot;created_at&quot;:&quot;2023-01-04 03:14:00&quot;,&quot;updated_at&quot;:&quot;2023-01-04 03:14:25&quot;}]"
+                                                >Class Nine (Science)</option>
+                                                                            <option value="10" data-sections="[{&quot;id&quot;:27,&quot;name&quot;:&quot;C&quot;,&quot;class_id&quot;:10,&quot;created_at&quot;:&quot;2022-01-22 06:45:28&quot;,&quot;updated_at&quot;:&quot;2022-01-22 06:45:28&quot;},{&quot;id&quot;:44,&quot;name&quot;:&quot;B&quot;,&quot;class_id&quot;:10,&quot;created_at&quot;:&quot;2023-01-05 01:58:27&quot;,&quot;updated_at&quot;:&quot;2023-01-05 01:58:27&quot;}]"
+                                                >Class Nine (Commerce)</option>
+                                                                            <option value="11" data-sections="[{&quot;id&quot;:48,&quot;name&quot;:&quot;A&quot;,&quot;class_id&quot;:11,&quot;created_at&quot;:&quot;2025-08-28 08:46:38&quot;,&quot;updated_at&quot;:&quot;2025-08-28 08:46:38&quot;}]"
+                                                >Nursery</option>
+                                                                            <option value="12" data-sections="[{&quot;id&quot;:49,&quot;name&quot;:&quot;A&quot;,&quot;class_id&quot;:12,&quot;created_at&quot;:&quot;2025-09-03 08:40:07&quot;,&quot;updated_at&quot;:&quot;2025-09-03 08:40:07&quot;},{&quot;id&quot;:50,&quot;name&quot;:&quot;A&quot;,&quot;class_id&quot;:12,&quot;created_at&quot;:&quot;2025-09-03 08:41:50&quot;,&quot;updated_at&quot;:&quot;2025-09-03 08:41:50&quot;}]"
+                                                >PG</option>
+                                                                            <option value="13" data-sections="[{&quot;id&quot;:51,&quot;name&quot;:&quot;A&quot;,&quot;class_id&quot;:13,&quot;created_at&quot;:&quot;2025-10-07 02:11:10&quot;,&quot;updated_at&quot;:&quot;2025-10-07 02:11:10&quot;}]"
+                                                >KG</option>
+                                                                    </select>
+                                
+                            </div>
+
+
+
+                            <div class="form-group   ">
+                                <label for="section" class="control-label">Sections</label><br>
+                                <select name="section" id="section" class="form-control   "  >
+                                    <option value="">Select</option>
+                                </select>
+                                
+                            </div>
+
+
+
+                            <div class="form-group " >
+                                <label class="control-label">Student ID/Invoice ID</label><br>
+                            <div class="input-group">
+                                <input type="text" class="form-control" name="search" placeholder="Search..."
+                                       value="">
+                                <span class="input-group-btn">
+                                    <button class="btn btn-secondary" type="submit">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                </span>
+                            </div>
+                            </div>
+                        </form>
+
+                        <br/>
+                        <br/>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                <tr>
+                                    <th>SRL#</th>
+                                    <th>Invoice Id</th>
+                                    <th>Student</th>
+                                    <th>Roll No</th>
+                                    <th>Class</th>
+                                    <th>Note</th>
+                                    <th>Amount</th>
+                                    <th>Fine</th>
+                                    <th>Paid</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                                                    <tr>
+                                        <td>1</td>
+                                        <td>INV2603-086</td>
+                                        <td><strong>Amatulloh Binte Mazid</strong><br>
+                                            Stu ID: PG25010319
+                                        </td>
+                                        <td> 2</td>
+                                        <td>   PG (A)</td>
+                                        <td> Monthly Tuition Fee: March 2026  </td>
+
+                                        <td>1250.00</td>
+                                        <td>0</td>
+                                        <td>1250</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/356a37104389835701970c13ab32bbbfea94ce06" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/356a37104389835701970c13ab32bbbfea94ce06/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/86"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>2</td>
+                                        <td>INV2603-085</td>
+                                        <td><strong>Abdullah Ibn Mazid</strong><br>
+                                            Stu ID: N25010316
+                                        </td>
+                                        <td> 1</td>
+                                        <td>   KG (A)</td>
+                                        <td> Monthly Tuition Fee: March 2026  </td>
+
+                                        <td>2750.00</td>
+                                        <td>0</td>
+                                        <td>2750</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/866aeecba04dcfae20b95dec17166b330b980327" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/866aeecba04dcfae20b95dec17166b330b980327/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/85"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>3</td>
+                                        <td>INV2603-084</td>
+                                        <td><strong>Manha Mishkat Hur</strong><br>
+                                            Stu ID: N25010305
+                                        </td>
+                                        <td> 2</td>
+                                        <td>   KG (A)</td>
+                                        <td> Monthly Tuition Fee: March 2026  </td>
+
+                                        <td>1375.00</td>
+                                        <td>0</td>
+                                        <td>1375</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/ed09666d80612964048eb39fbdb5b4b9d9e5c9cd" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/ed09666d80612964048eb39fbdb5b4b9d9e5c9cd/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/84"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>4</td>
+                                        <td>INV2603-083</td>
+                                        <td><strong>Fatiha Ferdous Tur</strong><br>
+                                            Stu ID: 2025203041
+                                        </td>
+                                        <td> 3</td>
+                                        <td>   Class Two (A)</td>
+                                        <td> Monthly Tuition Fee: March 2026  </td>
+
+                                        <td>3250.00</td>
+                                        <td>0</td>
+                                        <td>3250</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/5889cf792f47950f19be2e44739cae8a2ffc1b02" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/5889cf792f47950f19be2e44739cae8a2ffc1b02/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/83"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>5</td>
+                                        <td>INV2603-082</td>
+                                        <td><strong>Labibur Rahman Afif</strong><br>
+                                            Stu ID: 202520286
+                                        </td>
+                                        <td> 1</td>
+                                        <td>   Class Two (A)</td>
+                                        <td> Monthly Tuition Fee: March 2026  </td>
+
+                                        <td>1625.00</td>
+                                        <td>0</td>
+                                        <td>1625</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/3f9b080d5fdb8ce507adfd4ef235e10c3fc88f07" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/3f9b080d5fdb8ce507adfd4ef235e10c3fc88f07/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/82"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>6</td>
+                                        <td>INV2603-081</td>
+                                        <td><strong>Helalur Rahman Abir</strong><br>
+                                            Stu ID: 202530289
+                                        </td>
+                                        <td> 2</td>
+                                        <td>   Class Three (A)</td>
+                                        <td> Monthly Tuition Fee: March 2026  </td>
+
+                                        <td>3500.00</td>
+                                        <td>0</td>
+                                        <td>3500</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/fc44b80533a10cdaf5c9811df7fe548944b78fad" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/fc44b80533a10cdaf5c9811df7fe548944b78fad/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/81"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>7</td>
+                                        <td>INV2602-080</td>
+                                        <td><strong>Ahmadullah Hassan</strong><br>
+                                            Stu ID: N25010317
+                                        </td>
+                                        <td> 3</td>
+                                        <td>   Nursery (A)</td>
+                                        <td> Monthly Tuition Fee: February 2026  </td>
+
+                                        <td>5500.00</td>
+                                        <td>0</td>
+                                        <td>5500</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/e85d87c8c4fb17ef7b826ac4cd5ea7affbd0bb97" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/e85d87c8c4fb17ef7b826ac4cd5ea7affbd0bb97/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/80"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>8</td>
+                                        <td>INV2602-079</td>
+                                        <td><strong>Abdullah Ibn Mazid</strong><br>
+                                            Stu ID: N25010316
+                                        </td>
+                                        <td> 1</td>
+                                        <td>   KG (A)</td>
+                                        <td> Monthly Tuition Fee: February 2026  </td>
+
+                                        <td>2750.00</td>
+                                        <td>0</td>
+                                        <td>2750</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/4af4e71f9f670a6fa9cda7075126b82bdcbc439c" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/4af4e71f9f670a6fa9cda7075126b82bdcbc439c/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/79"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>9</td>
+                                        <td>INV2602-078</td>
+                                        <td><strong>Amatulloh Binte Mazid</strong><br>
+                                            Stu ID: PG25010319
+                                        </td>
+                                        <td> 2</td>
+                                        <td>   PG (A)</td>
+                                        <td> Monthly Tuition Fee: February 2026  </td>
+
+                                        <td>1250.00</td>
+                                        <td>0</td>
+                                        <td>1250</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/563036f2f012a0033aa1f60656c0ae782c307e7f" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/563036f2f012a0033aa1f60656c0ae782c307e7f/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/78"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>10</td>
+                                        <td>INV2602-077</td>
+                                        <td><strong>md abdullah</strong><br>
+                                            Stu ID: 202530308
+                                        </td>
+                                        <td> 3</td>
+                                        <td>   Class Three (A)</td>
+                                        <td> Monthly Tuition Fee: October 2025, Monthly Tuition Fee: December 2025, Monthly Tuition Fee: January 2026, Monthly Tuition Fee: February 2026  </td>
+
+                                        <td>14000.00</td>
+                                        <td>0</td>
+                                        <td>14000</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/8b0ce072d8e615ea31b716ed2f2d12b1c13eda14" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/8b0ce072d8e615ea31b716ed2f2d12b1c13eda14/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/77"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>11</td>
+                                        <td>INV2602-076</td>
+                                        <td><strong>Omar hasan sayeid</strong><br>
+                                            Stu ID: N25010306
+                                        </td>
+                                        <td> N2025101</td>
+                                        <td>   Nursery (A)</td>
+                                        <td> Monthly Tuition Fee: February 2026  </td>
+
+                                        <td>2750.00</td>
+                                        <td>0</td>
+                                        <td>2750</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/0e22842da0906ba28d2e00d0c43a3050a0696e69" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/0e22842da0906ba28d2e00d0c43a3050a0696e69/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/76"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>12</td>
+                                        <td>INV2602-075</td>
+                                        <td><strong>Tasnim Akter Saba</strong><br>
+                                            Stu ID: PG25010307
+                                        </td>
+                                        <td> 1</td>
+                                        <td>   PG (A)</td>
+                                        <td> Monthly Tuition Fee: February 2026  </td>
+
+                                        <td>1250.00</td>
+                                        <td>0</td>
+                                        <td>1250</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/e5b4e89fa793d1d1a813f9733b45be9291f9604b" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/e5b4e89fa793d1d1a813f9733b45be9291f9604b/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/75"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>13</td>
+                                        <td>INV2602-074</td>
+                                        <td><strong>Fatiha Ferdous Tur</strong><br>
+                                            Stu ID: 2025203041
+                                        </td>
+                                        <td> 3</td>
+                                        <td>   Class Two (A)</td>
+                                        <td> Monthly Tuition Fee: February 2026  </td>
+
+                                        <td>3250.00</td>
+                                        <td>0</td>
+                                        <td>3250</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/2abcbc7ba16a738605bbd0d0aed0d432813b8f31" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/2abcbc7ba16a738605bbd0d0aed0d432813b8f31/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/74"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>14</td>
+                                        <td>INV2602-073</td>
+                                        <td><strong>Manha Mishkat Hur</strong><br>
+                                            Stu ID: N25010305
+                                        </td>
+                                        <td> 2</td>
+                                        <td>   KG (A)</td>
+                                        <td> Monthly Tuition Fee: February 2026  </td>
+
+                                        <td>1375.00</td>
+                                        <td>0</td>
+                                        <td>1375</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/22c04d2088a59e2afed951214f28a917e88e3c9d" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/22c04d2088a59e2afed951214f28a917e88e3c9d/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/73"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>15</td>
+                                        <td>INV2602-072</td>
+                                        <td><strong>Helalur Rahman Abir</strong><br>
+                                            Stu ID: 202530289
+                                        </td>
+                                        <td> 2</td>
+                                        <td>   Class Three (A)</td>
+                                        <td> Monthly Tuition Fee: February 2026  </td>
+
+                                        <td>3500.00</td>
+                                        <td>0</td>
+                                        <td>0</td>
+                                        <td>Pending</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/2b7a15c54a669b5f9a1638f28db11635435ee638" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/2b7a15c54a669b5f9a1638f28db11635435ee638/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/72"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>16</td>
+                                        <td>INV2602-071</td>
+                                        <td><strong>Labibur Rahman Afif</strong><br>
+                                            Stu ID: 202520286
+                                        </td>
+                                        <td> 1</td>
+                                        <td>   Class Two (A)</td>
+                                        <td> Monthly Tuition Fee: February 2026  </td>
+
+                                        <td>1625.00</td>
+                                        <td>0</td>
+                                        <td>1625</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/5518bea64e5bc2b7d9e85fef57a1e320be969897" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/5518bea64e5bc2b7d9e85fef57a1e320be969897/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/71"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>17</td>
+                                        <td>INV2601-070</td>
+                                        <td><strong>Raeef</strong><br>
+                                            Stu ID: 202520303
+                                        </td>
+                                        <td> 2</td>
+                                        <td>   Class Two (A)</td>
+                                        <td> Monthly Tuition Fee: October 2025, Monthly Tuition Fee: November 2025, Monthly Tuition Fee: December 2025, Monthly Tuition Fee: January 2026  </td>
+
+                                        <td>6500.00</td>
+                                        <td>0</td>
+                                        <td>6500</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/2c4421b154780f2ac2070057a40d8f08e6ae48ac" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/2c4421b154780f2ac2070057a40d8f08e6ae48ac/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/70"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>18</td>
+                                        <td>INV2601-069</td>
+                                        <td><strong>RAOHAN</strong><br>
+                                            Stu ID: 202530302
+                                        </td>
+                                        <td> 1</td>
+                                        <td>   Class Three (A)</td>
+                                        <td> Monthly Tuition Fee: October 2025, Monthly Tuition Fee: November 2025, Monthly Tuition Fee: December 2025, Monthly Tuition Fee: January 2026  </td>
+
+                                        <td>14000.00</td>
+                                        <td>0</td>
+                                        <td>14000</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/3007683d12f434ffcff59b6b954ed5936312d385" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/3007683d12f434ffcff59b6b954ed5936312d385/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/69"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>19</td>
+                                        <td>INV2601-067</td>
+                                        <td><strong>Labibur Rahman Afif</strong><br>
+                                            Stu ID: 202520286
+                                        </td>
+                                        <td> 1</td>
+                                        <td>   Class Two (A)</td>
+                                        <td> Monthly Tuition Fee: January 2026  </td>
+
+                                        <td>1625.00</td>
+                                        <td>0</td>
+                                        <td>1625</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/b60c54243e20957e5217a1cd8d17b7a318e7ba0a" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/b60c54243e20957e5217a1cd8d17b7a318e7ba0a/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/67"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>20</td>
+                                        <td>INV2601-066</td>
+                                        <td><strong>Helalur Rahman Abir</strong><br>
+                                            Stu ID: 202530289
+                                        </td>
+                                        <td> 2</td>
+                                        <td>   Class Three (A)</td>
+                                        <td> Monthly Tuition Fee: January 2026  </td>
+
+                                        <td>3500.00</td>
+                                        <td>0</td>
+                                        <td>3500</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/e46bacc97ea4e490cb54ae54e20541c268e8ba1e" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/e46bacc97ea4e490cb54ae54e20541c268e8ba1e/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/66"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>21</td>
+                                        <td>INV2601-065</td>
+                                        <td><strong>Fatiha Ferdous Tur</strong><br>
+                                            Stu ID: 2025203041
+                                        </td>
+                                        <td> 3</td>
+                                        <td>   Class Two (A)</td>
+                                        <td> Monthly Tuition Fee: January 2026  </td>
+
+                                        <td>3250.00</td>
+                                        <td>0</td>
+                                        <td>3250</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/2691a06aedb49a948187b86895ecf5226b9ac7d6" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/2691a06aedb49a948187b86895ecf5226b9ac7d6/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/65"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>22</td>
+                                        <td>INV2601-064</td>
+                                        <td><strong>Manha Mishkat Hur</strong><br>
+                                            Stu ID: N25010305
+                                        </td>
+                                        <td> 2</td>
+                                        <td>   KG (A)</td>
+                                        <td> Monthly Tuition Fee: January 2026  </td>
+
+                                        <td>1375.00</td>
+                                        <td>0</td>
+                                        <td>1375</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/242db549bfb44d75d792821f27689d387dad2d85" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/242db549bfb44d75d792821f27689d387dad2d85/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/64"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>23</td>
+                                        <td>INV2601-063</td>
+                                        <td><strong>Ahmadullah Hassan</strong><br>
+                                            Stu ID: N25010317
+                                        </td>
+                                        <td> 3</td>
+                                        <td>   Nursery (A)</td>
+                                        <td> Monthly Tuition Fee: January 2026  </td>
+
+                                        <td>5500.00</td>
+                                        <td>0</td>
+                                        <td>5500</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/685f95b4b27ca1747485482500c1af0ce68cc65e" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/685f95b4b27ca1747485482500c1af0ce68cc65e/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/63"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>24</td>
+                                        <td>INV2601-062</td>
+                                        <td><strong>Abdullah Ibn Mazid</strong><br>
+                                            Stu ID: N25010316
+                                        </td>
+                                        <td> 1</td>
+                                        <td>   KG (A)</td>
+                                        <td> Monthly Tuition Fee: January 2026  </td>
+
+                                        <td>2750.00</td>
+                                        <td>0</td>
+                                        <td>2750</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/6a3e016a32834ee56e8b047b96027f3d6199a47d" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/6a3e016a32834ee56e8b047b96027f3d6199a47d/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/62"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>25</td>
+                                        <td>INV2601-061</td>
+                                        <td><strong>Amatulloh Binte Mazid</strong><br>
+                                            Stu ID: PG25010319
+                                        </td>
+                                        <td> 2</td>
+                                        <td>   PG (A)</td>
+                                        <td> Monthly Tuition Fee: January 2026  </td>
+
+                                        <td>1250.00</td>
+                                        <td>0</td>
+                                        <td>1250</td>
+                                        <td>Paid</td>
+                                        <td>
+                                            <a href="https://at-taqwa.school/invoice/ec2f3bd758d3d284d92a4a6009f9ae209661d380" title="View invoice">
+                                                <button class="btn btn-info btn-sm"><i class="fa fa-eye"
+                                                                                       aria-hidden="true"></i> Invoice
+                                                </button>
+                                            </a>
+                                            <a href="https://at-taqwa.school/invoice/ec2f3bd758d3d284d92a4a6009f9ae209661d380/edit"
+                                               title="Edit invoice">
+                                                <button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o"
+                                                                                          aria-hidden="true"></i> Edit
+                                                </button>
+                                            </a>
+
+                                            <form method="POST" action="https://at-taqwa.school/invoice/61"
+                                                  accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="KdxHguYIwFrvCa3rWcN4PcDMFBCtwDBnoQ66XbH2">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        title="Delete invoice"
+                                                        onclick="return confirm(&quot;Confirm delete?&quot;)"><i
+                                                            class="fa fa-trash" aria-hidden="true"></i> Delete
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                </tbody>
+                            </table>
+                            <div class="pagination-wrapper"> 
+                                <ul class="pagination" role="navigation">
+        
+                    <li class="page-item disabled" aria-disabled="true" aria-label="&laquo; Previous">
+                <span class="page-link" aria-hidden="true">&lsaquo;</span>
+            </li>
+        
+        
+                    
+            
+            
+                                                                        <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+                                                                                <li class="page-item"><a class="page-link" href="https://at-taqwa.school/invoice?page=2">2</a></li>
+                                                                                <li class="page-item"><a class="page-link" href="https://at-taqwa.school/invoice?page=3">3</a></li>
+                                                        
+        
+                    <li class="page-item">
+                <a class="page-link" href="https://at-taqwa.school/invoice?page=2" rel="next" aria-label="Next &raquo;">&rsaquo;</a>
+            </li>
+            </ul>
+ </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            
+            
+        </div>
+    </div>
+    <!-- /content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer">
+        <div class="wrapper b-t bg-light">
+            <span class="pull-right">2.2.0 <a href ui-scroll="app" class="m-l-sm text-muted"><i class="fa fa-long-arrow-up"></i></a></span>
+            &copy; 2021 By At-Taqwa School and Tahfeez (ATST)
+        </div>
+    </footer>
+    <!-- / footer -->
+
+
+
+</div>
+<!-- Button trigger modal -->
+
+<!-- Modal -->
+<div class="modal fade" id="ajaxModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title inline"  id="ajaxModalLabel">Modal title</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div   id="ajaxModalContent">
+
+                </div>
+            </div>
+           
+        </div>
+    </div>
+</div>
+
+
+
+<style>
+    .modelWidth80{
+        width: 80% !important;
+    }
+
+    .modelWidth60{
+        width: 60% !important;
+    }
+</style>
+
+
+
+<script src="https://at-taqwa.school/public//backEnd/theme2/libs/jquery/bootstrap/dist/js/bootstrap.js"></script>
+<script src="https://at-taqwa.school/public//backEnd/theme2/js/ui-load.js"></script>
+<script src="https://at-taqwa.school/public//backEnd/theme2/js/ui-jp.config.js"></script>
+<script src="https://at-taqwa.school/public//backEnd/theme2/js/ui-jp.js"></script>
+<script src="https://at-taqwa.school/public//backEnd/theme2/js/ui-nav.js"></script>
+<script src="https://at-taqwa.school/public//backEnd/theme2/js/ui-toggle.js"></script>
+<script src="https://at-taqwa.school/public//backEnd/theme2/js/ui-client.js"></script>
+
+
+<link href="https://at-taqwa.school/public//plugins/datepicker/css/bootstrap-datepicker3.css" rel="stylesheet"/>
+<script src="https://at-taqwa.school/public//plugins/datepicker/js/bootstrap-datepicker.js" type="text/javascript"></script>
+
+
+<script src="https://at-taqwa.school/public//vendor/unisharp/laravel-ckeditor/ckeditor.js"></script>
+<script src="https://at-taqwa.school/public//plugins/snackbar/snackbar.js"></script>
+
+<script src="https://at-taqwa.school/public//plugins/select2/bootstrap-select.min.js"></script>
+<script src="https://at-taqwa.school/public//plugins/toastr/toastr.js"></script>
+<script src="https://at-taqwa.school/public//plugins/timepicker/bootstrap-timepicker.min.js"></script>
+
+<link rel="stylesheet" type="text/css" href="https://at-taqwa.school/public//plugins/datetimepicker/jquery.datetimepicker.css"/>
+<script src="https://at-taqwa.school/public//plugins/datetimepicker/jquery.datetimepicker.full.js"></script>
+<script type="application/javascript">
+    $(document).ready(function () {
+        'use strict';
+        $('.datetimepicker').datetimepicker({
+            format:'d/m/Y',
+            formatDate:'Y/m/d'
+        });
+    });
+</script>
+
+<script type="application/javascript">
+
+    toastr.options = {
+        "closeButton": false,
+        "debug": false,
+        "newestOnTop": false,
+        "progressBar": false,
+        "rtl": false,
+        "positionClass": "toast-top-center",
+        "preventDuplicates": false,
+        "onclick": null,
+        "showDuration": 300,
+        "hideDuration": 1000,
+        "timeOut": 5000,
+        "extendedTimeOut": 1000,
+        "showEasing": "swing",
+        "hideEasing": "linear",
+        "showMethod": "fadeIn",
+        "hideMethod": "fadeOut"
+    }
+
+    function snackbar_function() {
+        var x = document.getElementById("snackbar")
+        x.className = "show";
+        setTimeout(function () {
+            x.className = x.className.replace("show", "");
+        }, 3000);
+    }
+
+</script>
+<link rel="stylesheet" href="https://at-taqwa.school/public//plugins/datatables/jquery.dataTables.css" type="text/css" />
+
+<link rel="stylesheet" href="https://at-taqwa.school/public//plugins/datatables/dataTables.bootstrap.css" type="text/css" />
+<link rel="stylesheet" href="https://at-taqwa.school/public//plugins/datatables/jquery.dataTables.css" type="text/css" />
+<script src="https://at-taqwa.school/public//plugins/datatables/dataTables.bootstrap.min.js"></script>
+<script src="https://at-taqwa.school/public//plugins/datatables/jquery.dataTables.min.js"></script>
+</body>
+</html>
+

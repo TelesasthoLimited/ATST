@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="csrf-token" content="4rnYy5RX4UPkNnOpAy2xY13fSd1yGJ9KioNTt1Pk">
+    <title>At-Taqwa School and Tahfeez (ATST) | </title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="csrf-token" content="4rnYy5RX4UPkNnOpAy2xY13fSd1yGJ9KioNTt1Pk">
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/theme2/libs/assets/animate.css/animate.css" type="text/css" />
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/theme2/libs/assets/font-awesome/css/font-awesome.min.css" type="text/css" />
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/theme2/libs/assets/simple-line-icons/css/simple-line-icons.css" type="text/css" />
+    <link href="https://at-taqwa.school/public//plugins/fontawesome5pro/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/theme2/libs/jquery/bootstrap/dist/css/bootstrap.css" type="text/css" />
+
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/theme2/css/font.css" type="text/css" />
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/css/fileinput.css" type="text/css" />
+
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/theme2/css/app.css" type="text/css" />
+    <link rel="stylesheet" href="https://at-taqwa.school/public//backEnd/theme2/css/snackbar.css" type="text/css" />
+
+    <link rel="stylesheet" href="https://at-taqwa.school/public//plugins/toastr/toastr.css" type="text/css" />
+    <link rel="stylesheet" href="https://at-taqwa.school/public//plugins/select2/bootstrap-select.min.css" type="text/css" />
+    <script src="https://at-taqwa.school/public//backEnd/theme2/libs/jquery/jquery/dist/jquery.js"></script>
+
+    <link rel="stylesheet" href="https://at-taqwa.school/public//plugins/timepicker/bootstrap-timepicker.min.css" type="text/css" />
+
+    <link rel="stylesheet" href="https://at-taqwa.school/public//plugins/snackbar/snackbar.css" type="text/css" />
+
+</head>
+<body >
+<div id="snackbar"></div>
+<div class="app app-header-fixed ">
+
+
+    <!-- header -->
+    <header id="header" class="app-header navbar" role="menu">
+    <!-- navbar header -->
+    <div class="navbar-header bg-dark">
+        <button class="pull-right visible-xs dk" ui-toggle-class="show" target=".navbar-collapse">
+            <i class="glyphicon glyphicon-cog"></i>
+        </button>
+        <button class="pull-right visible-xs" ui-toggle-class="off-screen" target=".app-aside" ui-scroll="app">
+            <i class="glyphicon glyphicon-align-justify"></i>
+        </button>
+        <!-- brand -->
+        <a href="#/" class="navbar-brand text-lt">
+            <img src="https://at-taqwa.school/public//images/logo.png" alt="." class="hideX">
+            
+        </a>
+        <!-- / brand -->
+    </div>
+    <!-- / navbar header -->
+
+    <!-- navbar collapse -->
+    <div class="collapse pos-rlt navbar-collapse box-shadow bg-white-only">
+        <!-- buttons -->
+        <div class="nav navbar-nav hidden-xs">
+            <a href="#" class="btn no-shadow navbar-btn" ui-toggle-class="app-aside-folded" target=".app">
+                <i class="fa fa-dedent fa-fw text"></i>
+                <i class="fa fa-indent fa-fw text-active"></i>
+            </a>
+            <a href="#" class="btn no-shadow navbar-btn" ui-toggle-class="show" target="#aside-user">
+                <i class="icon-user fa-fw"></i>
+            </a>
+        </div>
+        <!-- / buttons -->
+
+
+
+        <!-- nabar right -->
+        <ul class="nav navbar-nav navbar-right">
+
+            <li class="dropdown">
+                <a href="#" data-toggle="dropdown" class="dropdown-toggle clear" data-toggle="dropdown">
+              <span class="thumb-sm avatar pull-right m-t-n-sm m-b-n-sm m-l-sm">
+
+                                         <img src="https://at-taqwa.school/public//images/Staff/WhatsApp%20Image%202025-10-23%20at%2010.07.30_14acdfec.jpg" alt="...">
+                                  <i class="on md b-white bottom"></i>
+              </span>
+                    <span class="hidden-sm hidden-md">Riad</span> <b class="caret"></b>
+                </a>
+                <!-- dropdown -->
+                <ul class="dropdown-menu animated fadeInRight w">
+
+                    <li>
+                        <a href="https://at-taqwa.school/profile" >
+                            Profile
+                        </a>
+                    </li>
+
+                    <li class="divider"></li>
+
+                    <li>    <a class="dropdown-item" href="https://at-taqwa.school/logout"
+                               onclick="event.preventDefault();document.getElementById('logout-form').submit();"> Logout
+                        </a>
+                        <form id="logout-form" action="https://at-taqwa.school/logout" method="POST" style="display: none;">
+                            <input type="hidden" name="_token" value="4rnYy5RX4UPkNnOpAy2xY13fSd1yGJ9KioNTt1Pk">                        </form>
+
+                    </li>
+                </ul>
+                <!-- / dropdown -->
+            </li>
+        </ul>
+        <!-- / navbar right -->
+    </div>
+    <!-- / navbar collapse -->
+</header>
+
+
+
+<script type="text/javascript">
+    $(document).ready(function() {
+
+        $("#updbalance").click(function(){
+
+            var url = 'https://at-taqwa.school/mybalance' ;
+
+            $('#topBalance').html('<i class="fa fa-spinner fa-spin"></i>Loadding..');
+            $('#myBalance').load(url);
+        })
+    });
+
+</script>    <!-- / header -->
+
+
+    <!-- aside -->
+    <script>
+    $(function() {
+        function filterMenu(term) {
+            var filter, input = term.toUpperCase();
+            $(".nav a").each(function(i, el) {
+                filter = $(el).text().toUpperCase();
+
+                if (filter.indexOf(input) < 0   ) {
+
+                    $(el).parent().hide();
+
+                }else $(el).parent().closest('.dk').parent().find('.auto').parent().show()
+
+            });
+
+        }
+
+        $("#txt_search").keyup(function(event) {
+            // Show all Items
+            console.log('.................................')
+            $(".nav li").show();
+            // If Empty, do nothing
+            if ($(this).val() !== "") {
+                // Filter out items that do not match
+                filterMenu($(this).val().toUpperCase());
+            }
+        });
+    });
+
+</script>
+
+<aside id="aside" class="app-aside hidden-xs bg-dark">
+    <div class="aside-wrap">
+        <div class="navi-wrap">
+            <!-- nav -->
+            <nav ui-nav class="navi clearfix">
+                <ul class="nav">
+                  
+                    <li class="hidden-folded padder m-t m-b-sm text-muted text-xs">
+                        <div class="input-group">
+                            <input type="text"   id="txt_search" class="form-control input-sm bg-black  no-border rounded padder" placeholder="Search menu...">
+                            <span class="input-group-btn">
+                <button type="submit" class="btn btn-sm bg-black rounded"><i class="fa fa-search"></i></button>
+              </span>
+                        </div>
+
+                    </li>
+
+                   
+
+                    <li class="line dk"></li>
+
+                    
+                    
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/home"><span>
+                 <i class="glyphicon glyphicon-stats"></i> Dashboard</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/gallery"><span>
+                 <i class="fa fa-photo"></i> Gallery</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fa fa-files-o"></i>
+                                    <span>Report</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/report-bkash_payment"><span>
+                         <i class="fal fa-handshake"></i> bKash Pyment  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/report-tab_payment"><span>
+                         <i class="fab fa-cc-diners-club"></i> Tap Payment  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/student_pay_sheet"><span>
+                         <i class="far fa-hands-usd"></i> Student Pay Sheet  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/report/student-wise-report"><span>
+                         <i class="far fa-circle"></i> Student wise Report  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/subject-wise-pass-failed"><span>
+                         <i class="far fa-circle"></i> Subject wise Pass &amp; Fail  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/report/summary-list"><span>
+                         <i class="far fa-circle"></i> Summary List  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/report/subject-wise-summary-report"><span>
+                         <i class="far fa-circle"></i> Subject wise Summary  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fas fa-user-graduate"></i>
+                                    <span>Student</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/student_promotion"><span>
+                         <i class="fa fa-circle"></i> Student Promotion  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/student"><span>
+                         <i class="far fa-dot-circle"></i> Student Info  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/student_guardian_info"><span>
+                         <i class="far fa-house-leave"></i> Parents  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fa fa-circle"></i>
+                                    <span>Pages</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/page/create"><span>
+                         <i class="fa fa-circle-o"></i> Add new Pages  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/page"><span>
+                         <i class="fa fa-circle-o"></i> All Pages  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    <span>Exam</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/exam"><span>
+                         <i class="far fa-dot-circle"></i> Exam Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/exam_schedule"><span>
+                         <i class="far fa-dot-circle"></i> Exam schedule  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/grade"><span>
+                         <i class="far fa-circle"></i> Grade  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/exam_result"><span>
+                         <i class="far fa-dot-circle"></i> Exam Result  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/exam_admit_card"><span>
+                         <i class="fas fa-id-card-alt"></i> Admit Card  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/tabulation-sheet"><span>
+                         <i class="far fa-poll-people"></i> Tabulation Sheet  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/aggregated_setup"><span>
+                         <i class="far fa-dot-circle"></i> Aggregated setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/seat-plan"><span>
+                         <i class="far fa-boxes-alt"></i> Seat Plan  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/final_result"><span>
+                         <i class="fal fa-compress-arrows-alt"></i> Final Result  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fal fa-users-cog"></i>
+                                    <span>Admission Management</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/admission_application"><span>
+                         <i class="fal fa-backpack"></i> Admit Student  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/admission_session"><span>
+                         <i class="fal fa-school"></i> Admission Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/exam_center"><span>
+                         <i class="fal fa-code-branch"></i> Exam center  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/admission_seat_plan"><span>
+                         <i class="fal fa-users-class"></i> Seat Plan  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/career"><span>
+                 <i class="far fa-handshake"></i> Career</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/employee"><span>
+                 <i class="far fa-circle"></i> Staff/Employee</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="far fa-books"></i>
+                                    <span>Library Management</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/lib_book"><span>
+                         <i class="fa fa-circle-o"></i> Book List  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/lib_books_log"><span>
+                         <i class="fa fa-circle-o"></i> Book Requests  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    <span>HR</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/hr_leave"><span>
+                         <i class="fal fa-sign-out"></i> Leave  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/leave_session"><span>
+                         <i class="fal fa-sign-out"></i> Leave Session Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/LeaveReport"><span>
+                         <i class="far fa-dot-circle"></i> Leave Report  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/hr_payable_component"><span>
+                         <i class="fas fa-sliders-h"></i> Payable Component  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/hr_grade"><span>
+                         <i class="fad fa-layer-group"></i> HR Grade  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/hr_staff_payable_config"><span>
+                         <i class="fas fa-tasks"></i> Staff payment Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/hr_payment"><span>
+                         <i class="far fa-handshake"></i> Staff payment  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/staff_point"><span>
+                 <i class="fab fa-first-order-alt"></i> Staff point</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fas fa-calculator-alt"></i>
+                                    <span>Accounting</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/invoice"><span>
+                         <i class="fas fa-receipt"></i> Student Payments  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/discount_setup"><span>
+                         <i class="fa fa-sun-o"></i> Student Discount  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/expanse"><span>
+                         <i class="fal fa-sign-out-alt"></i> Expence  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/sys_cats/expanse"><span>
+                         <i class="far fa-circle"></i> Expense Category  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/student_fine"><span>
+                         <i class="fas fa-hand-holding-usd"></i> Student Fine  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/sys_cats/income"><span>
+                         <i class="far fa-circle"></i> Income Category  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/sys_pmethod"><span>
+                         <i class="far fa-circle"></i> Payment Method  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/sms_panel"><span>
+                 <i class="fas fa-sms"></i> SMS Panel</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="#"><span>
+                 <i class="far fa-book"></i> Course Setup</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fa fa-circle"></i>
+                                    <span>Class Test</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/class_exam"><span>
+                         <i class="far fa-circle"></i> Class Test Schedule  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/class_test_schedule"><span>
+                         <i class="far fa-dot-circle"></i> Class Test Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/class_exam_mark"><span>
+                         <i class="far fa-circle"></i> Class Test Result  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/ct_merit_list"><span>
+                         <i class="fas fa-sort-numeric-up"></i> CT Merit list  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/learning_management"><span>
+                 <i class="fab fa-accusoft"></i> Learning Management</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/notice"><span>
+                 <i class="far fa-dot-circle"></i> Event and Notice</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fa fa-circle-o"></i>
+                                    <span>Attendance</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/staff_attendance"><span>
+                         <i class="fal fa-compress"></i> Staff Attendance  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/stu_attendance"><span>
+                         <i class="fad fa-clipboard-user"></i> Student Attendance  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="far fa-warehouse-alt"></i>
+                                    <span>Inventory</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/consumable"><span>
+                         <i class="fas fa-warehouse"></i> Consumables In  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/consumables_requisition_report"><span>
+                         <i class="far fa-dot-circle"></i> Consumables Requisition Report  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/consumable_product"><span>
+                         <i class="fab fa-affiliatetheme"></i> Consumables Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/consumable_requisition"><span>
+                         <i class="far fa-dot-circle"></i> Consumables Requisition  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/consumable_out"><span>
+                         <i class="fas fa-minus-circle"></i> Consumables Out  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/purchase_requisition"><span>
+                         <i class="fa fa-circle"></i> Purchase requisition  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/consumables_report"><span>
+                         <i class="fal fa-album-collection"></i> Consumables Report  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                                                    <li>
+                                <a href="https://at-taqwa.school/academic_calendar"><span>
+                 <i class="fa fa-calendar"></i> Academic Calendar</span></a>
+                            </li>
+                            
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li  >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="fas fa-university"></i>
+                                    <span>Curriculum Settings</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/academic_classes"><span>
+                         <i class="fal fa-users-class"></i> Class  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/section"><span>
+                         <i class="fad fa-window-frame-open"></i> Section  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/subject"><span>
+                         <i class="fas fa-book-open"></i> Subject  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/academic_syllabus"><span>
+                         <i class="far fa-th-list"></i> Academic Syllabus  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/shift"><span>
+                         <i class="fa fa-circle-o"></i> Shift  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/optional_subject"><span>
+                         <i class="fas fa-users"></i> Optional Subject Group  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/invoice_item"><span>
+                         <i class="far fa-circle"></i> Student Fee Item  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/academic_session"><span>
+                         <i class="far fa-circle"></i> Academic Session  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/invoice_fee_setup"><span>
+                         <i class="far fa-circle"></i> Student Fee Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/prospectus"><span>
+                         <i class="fas fa-book-reader"></i> Prospectus  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                        
+
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                
+                                                                    
+                            
+                                                        <li class=active >
+                                <a href="javascript:;" class="auto">
+                          <span class="pull-right text-muted">
+                              <i class="fa fa-fw fa-angle-right text"></i>
+                              <i class="fa fa-fw fa-angle-down text-active"></i>
+                          </span>
+                                    <i class="glyphicon glyphicon-cog"></i>
+                                    <span>Settings</span>
+                                </a>
+                                <ul class="nav nav-sub dk">
+                                                                                                                    <li>
+                                            <a href="https://at-taqwa.school/setting"><span>
+                         <i class="glyphicon glyphicon-cog"></i> General  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/menu"><span>
+                         <i class="glyphicon glyphicon-th-list"></i> Menu Setup  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/role"><span>
+                         <i class="glyphicon glyphicon-education"></i> User Type  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/permission"><span>
+                         <i class="fa fa-bullseye"></i> All Permissions  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/user"><span>
+                         <i class="fa fa-user"></i> User  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/staff_point_type"><span>
+                         <i class="fab fa-typo3"></i> Staff point type  </span></a>
+                                        </li>
+                                                                                                                                                            <li>
+                                            <a href="https://at-taqwa.school/gallery_category"><span>
+                         <i class="far fa-images"></i> Gallery Category  </span></a>
+                                        </li>
+                                                                                                            </ul>
+                        
+                            </li>
+                                                        
+
+                </ul>
+            </nav>
+
+
+
+            <!-- / aside footer -->
+        </div>
+    </div>
+</aside>
+
+    <!-- / aside -->
+    <!-- content -->
+    <div id="content" class="app-content" role="main">
+        <div class="app-content-body ">
+
+            
+    <div class="wrapper-md">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-md-10">
+                        <p class="m-n font-thin h3">Gallery category</p>
+                    </div>
+                    <div class="col-md-2 text-right">
+                          <a href="https://at-taqwa.school/gallery_category/create" class="btn btn-success btn-sm" title="Add New gallery_category">
+                                                   <i class="fa fa-plus" aria-hidden="true"></i> Add New
+                                               </a>
+                    </div>
+                </div>
+            </div>
+
+
+                <div class="panel-body">
+                <div class="card">
+                    <div class="card-body">
+
+                        <form method="GET" action="https://at-taqwa.school/gallery_category" accept-charset="UTF-8" class="form-inline my-2 my-lg-0 float-right" role="search">
+                            <div class="input-group">
+                                <input type="text" class="form-control" name="search" placeholder="Search..." value="">
+                                <span class="input-group-btn">
+                                    <button class="btn btn-secondary" type="submit">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                </span>
+                            </div>
+                        </form>
+
+                        <br/>
+                        <br/>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th><th>Title</th><th>Photo</th><th>Status</th><th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                                                    <tr>
+                                        <td>1</td>
+                                        <td>External Events</td><td>/images/Study Tour 2023/rsz_1_20_1.jpg</td><td>Active</td>
+                                        <td>
+                                             <a href="https://at-taqwa.school/gallery_category/2/edit" title="Edit gallery_category"><button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o" aria-hidden="true"></i> Edit</button></a>
+
+                                            <form method="POST" action="https://at-taqwa.school/gallery_category/2" accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="4rnYy5RX4UPkNnOpAy2xY13fSd1yGJ9KioNTt1Pk">
+                                                <button type="submit" class="btn btn-danger btn-sm" title="Delete gallery_category" onclick="return confirm(&quot;Confirm delete?&quot;)"><i class="fa fa-trash-o" aria-hidden="true"></i> Delete</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>2</td>
+                                        <td>Training</td><td>/upload/Gallery/training.jpg</td><td>Active</td>
+                                        <td>
+                                             <a href="https://at-taqwa.school/gallery_category/1/edit" title="Edit gallery_category"><button class="btn btn-primary btn-sm"><i class="fa fa-pencil-square-o" aria-hidden="true"></i> Edit</button></a>
+
+                                            <form method="POST" action="https://at-taqwa.school/gallery_category/1" accept-charset="UTF-8" style="display:inline">
+                                                <input type="hidden" name="_method" value="DELETE">
+                                                <input type="hidden" name="_token" value="4rnYy5RX4UPkNnOpAy2xY13fSd1yGJ9KioNTt1Pk">
+                                                <button type="submit" class="btn btn-danger btn-sm" title="Delete gallery_category" onclick="return confirm(&quot;Confirm delete?&quot;)"><i class="fa fa-trash-o" aria-hidden="true"></i> Delete</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                                                </tbody>
+                            </table>
+                            <div class="pagination-wrapper">  </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+            
+            
+        </div>
+    </div>
+    <!-- /content -->
+
+    <!-- footer -->
+    <footer id="footer" class="app-footer" role="footer">
+        <div class="wrapper b-t bg-light">
+            <span class="pull-right">2.2.0 <a href ui-scroll="app" class="m-l-sm text-muted"><i class="fa fa-long-arrow-up"></i></a></span>
+            &copy; 2021 By At-Taqwa School and Tahfeez (ATST)
+        </div>
+    </footer>
+    <!-- / footer -->
+
+
+
+</div>
+<!-- Button trigger modal -->
+
+<!-- Modal -->
+<div class="modal fade" id="ajaxModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title inline"  id="ajaxModalLabel">Modal title</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div   id="ajaxModalContent">
+
+                </div>
+            </div>
+           
+        </div>
+    </div>
+</div>
+
+
+
+<style>
+    .modelWidth80{
+        width: 80% !important;
+    }
+
+    .modelWidth60{
+        width: 60% !important;
+    }
+</style>
+
+
+
+<script src="https://at-taqwa.school/public//backEnd/theme2/libs/jquery/bootstrap/dist/js/bootstrap.js"></script>
+<script src="https://at-taqwa.school/public//backEnd/theme2/js/ui-load.js"></script>
+<script src="https://at-taqwa.school/public//backEnd/theme2/js/ui-jp.config.js"></script>
+<script src="https://at-taqwa.school/public//backEnd/theme2/js/ui-jp.js"></script>
+<script src="https://at-taqwa.school/public//backEnd/theme2/js/ui-nav.js"></script>
+<script src="https://at-taqwa.school/public//backEnd/theme2/js/ui-toggle.js"></script>
+<script src="https://at-taqwa.school/public//backEnd/theme2/js/ui-client.js"></script>
+
+
+<link href="https://at-taqwa.school/public//plugins/datepicker/css/bootstrap-datepicker3.css" rel="stylesheet"/>
+<script src="https://at-taqwa.school/public//plugins/datepicker/js/bootstrap-datepicker.js" type="text/javascript"></script>
+
+
+<script src="https://at-taqwa.school/public//vendor/unisharp/laravel-ckeditor/ckeditor.js"></script>
+<script src="https://at-taqwa.school/public//plugins/snackbar/snackbar.js"></script>
+
+<script src="https://at-taqwa.school/public//plugins/select2/bootstrap-select.min.js"></script>
+<script src="https://at-taqwa.school/public//plugins/toastr/toastr.js"></script>
+<script src="https://at-taqwa.school/public//plugins/timepicker/bootstrap-timepicker.min.js"></script>
+
+<link rel="stylesheet" type="text/css" href="https://at-taqwa.school/public//plugins/datetimepicker/jquery.datetimepicker.css"/>
+<script src="https://at-taqwa.school/public//plugins/datetimepicker/jquery.datetimepicker.full.js"></script>
+<script type="application/javascript">
+    $(document).ready(function () {
+        'use strict';
+        $('.datetimepicker').datetimepicker({
+            format:'d/m/Y',
+            formatDate:'Y/m/d'
+        });
+    });
+</script>
+
+<script type="application/javascript">
+
+    toastr.options = {
+        "closeButton": false,
+        "debug": false,
+        "newestOnTop": false,
+        "progressBar": false,
+        "rtl": false,
+        "positionClass": "toast-top-center",
+        "preventDuplicates": false,
+        "onclick": null,
+        "showDuration": 300,
+        "hideDuration": 1000,
+        "timeOut": 5000,
+        "extendedTimeOut": 1000,
+        "showEasing": "swing",
+        "hideEasing": "linear",
+        "showMethod": "fadeIn",
+        "hideMethod": "fadeOut"
+    }
+
+    function snackbar_function() {
+        var x = document.getElementById("snackbar")
+        x.className = "show";
+        setTimeout(function () {
+            x.className = x.className.replace("show", "");
+        }, 3000);
+    }
+
+</script>
+<link rel="stylesheet" href="https://at-taqwa.school/public//plugins/datatables/jquery.dataTables.css" type="text/css" />
+
+<link rel="stylesheet" href="https://at-taqwa.school/public//plugins/datatables/dataTables.bootstrap.css" type="text/css" />
+<link rel="stylesheet" href="https://at-taqwa.school/public//plugins/datatables/jquery.dataTables.css" type="text/css" />
+<script src="https://at-taqwa.school/public//plugins/datatables/dataTables.bootstrap.min.js"></script>
+<script src="https://at-taqwa.school/public//plugins/datatables/jquery.dataTables.min.js"></script>
+</body>
+</html>
+
